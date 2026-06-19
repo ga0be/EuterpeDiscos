@@ -5,8 +5,14 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Text?>
 
-<VBox xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.example.euterpediscos.Controllers.CatalogoController" spacing="15" styleClass="catalogo-container" padding="20">
+<VBox xmlns="http://javafx.com/javafx/11"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.euterpediscos.Controllers.CatalogoController"
+      spacing="15" styleClass="catalogo-container">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20" />
+    </padding>
 
     <children>
         <HBox alignment="CENTER_LEFT" spacing="15">

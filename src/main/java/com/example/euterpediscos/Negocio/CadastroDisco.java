@@ -22,6 +22,57 @@ public class CadastroDisco {
         discoRep.salvar(disco);
     }
 
+    public void criarDiscosPadrao() {
+        try {
+
+            Disco[] existentes = discoRep.buscarTodos();
+            if (existentes.length > 0) {
+                return;
+            }
+
+
+            cadastrarDisco(
+                    "Prato e Faca",
+                    "Maria Christina Ferreira",
+                    Generos.SAMBA,
+                    "1976",
+                    Formato.VINIL,
+                    5,
+                    89.90,
+                    45.00
+            );
+
+
+            cadastrarDisco(
+                    "Camaleão",
+                    "Edu Lobo",
+                    Generos.MPB,
+                    "1973",
+                    Formato.CD,
+                    4,
+                    79.90,
+                    40.00
+            );
+
+
+            cadastrarDisco(
+                    "Blood on the Tracks",
+                    "Bob Dylan",
+                    Generos.ROCK,
+                    "1975",
+                    Formato.DIGITAL,
+                    10,
+                    99.90,
+                    50.00
+            );
+
+            System.out.println("Discos padrão criados com sucesso!");
+
+        } catch (Exception e) {
+            System.err.println("Erro ao criar discos padrão: " + e.getMessage());
+        }
+    }
+
     public Disco consultarPorId(int id) throws EntidadeNaoEncontradaException {
         return discoRep.buscarPorId(id);
     }

@@ -152,76 +152,70 @@ public class SceneManager {
             catalogoScene.getStylesheets().add(getClass().getResource("/com/example/euterpediscos/css/styles.css").toExternalForm());
 
 
-            loader = new FXMLLoader(getClass().getResource("/com/example/euterpediscos/fxml/Carrinho.fxml"));
+            loader = new FXMLLoader(getClass().getResource("/com/example/euterpediscos/Carrinho.fxml"));
             carrinhoScene = new Scene(loader.load());
             carrinhoController = loader.getController();
             carrinhoScene.getStylesheets().add(getClass().getResource("/com/example/euterpediscos/css/styles.css").toExternalForm());
 
 
-            loader = new FXMLLoader(getClass().getResource("/com/example/euterpediscos/fxml/FinalizarCompra.fxml"));
+            loader = new FXMLLoader(getClass().getResource("/com/example/euterpediscos/FinalizarCompra.fxml"));
             finalizarCompraScene = new Scene(loader.load());
             finalizarCompraController = loader.getController();
             finalizarCompraScene.getStylesheets().add(getClass().getResource("/com/example/euterpediscos/css/styles.css").toExternalForm());
 
 
-            loader = new FXMLLoader(getClass().getResource("/com/example/euterpediscos/fxml/MeusPedidos.fxml"));
+            loader = new FXMLLoader(getClass().getResource("/com/example/euterpediscos/MeusPedidos.fxml"));
             meusPedidosScene = new Scene(loader.load());
             meusPedidosController = loader.getController();
             meusPedidosScene.getStylesheets().add(getClass().getResource("/com/example/euterpediscos/css/styles.css").toExternalForm());
 
 
-            loader = new FXMLLoader(getClass().getResource("/com/example/euterpediscos/fxml/PerfilCliente.fxml"));
+            loader = new FXMLLoader(getClass().getResource("/com/example/euterpediscos/PerfilCliente.fxml"));
             perfilClienteScene = new Scene(loader.load());
             perfilClienteController = loader.getController();
-            perfilClienteScene.getStylesheets().add(getClass().getResource("/css/styles.css").toExternalForm());
+            perfilClienteScene.getStylesheets().add(getClass().getResource("/com/example/euterpediscos/css/styles.css").toExternalForm());
 
 
-            loader = new FXMLLoader(getClass().getResource("/com/example/euterpediscos/fxml/FuncionarioDashboard.fxml"));
+            loader = new FXMLLoader(getClass().getResource("/com/example/euterpediscos/FuncionarioDashboard.fxml"));
             funcionarioDashboardScene = new Scene(loader.load());
             funcionarioDashboardController = loader.getController();
             funcionarioDashboardScene.getStylesheets().add(getClass().getResource("/com/example/euterpediscos/css/styles.css").toExternalForm());
 
 
-            loader = new FXMLLoader(getClass().getResource("/com/example/euterpediscos/fxml/GerenciarDiscos.fxml"));
+            loader = new FXMLLoader(getClass().getResource("/com/example/euterpediscos/GerenciarDiscos.fxml"));
             gerenciarDiscosScene = new Scene(loader.load());
             gerenciarDiscosController = loader.getController();
             gerenciarDiscosScene.getStylesheets().add(getClass().getResource("/com/example/euterpediscos/css/styles.css").toExternalForm());
 
 
-            loader = new FXMLLoader(getClass().getResource("/com/example/euterpediscos/fxml/FormularioDisco.fxml"));
+            loader = new FXMLLoader(getClass().getResource("/com/example/euterpediscos/FormularioDisco.fxml"));
             formularioDiscoScene = new Scene(loader.load());
             formularioDiscoController = loader.getController();
             formularioDiscoScene.getStylesheets().add(getClass().getResource("/com/example/euterpediscos/css/styles.css").toExternalForm());
 
 
-            loader = new FXMLLoader(getClass().getResource("/com/example/euterpediscos/fxml/GerenciarClientes.fxml"));
+            loader = new FXMLLoader(getClass().getResource("/com/example/euterpediscos/GerenciarClientes.fxml"));
             gerenciarClientesScene = new Scene(loader.load());
             gerenciarClientesController = loader.getController();
             gerenciarClientesScene.getStylesheets().add(getClass().getResource("/com/example/euterpediscos/css/styles.css").toExternalForm());
 
 
-            loader = new FXMLLoader(getClass().getResource("/com/example/euterpediscos/fxml/GerenciarPedidos.fxml"));
+            loader = new FXMLLoader(getClass().getResource("/com/example/euterpediscos/GerenciarPedidos.fxml"));
             gerenciarPedidosScene = new Scene(loader.load());
             gerenciarPedidosController = loader.getController();
             gerenciarPedidosScene.getStylesheets().add(getClass().getResource("/com/example/euterpediscos/css/styles.css").toExternalForm());
 
 
-            loader = new FXMLLoader(getClass().getResource("/com/example/euterpediscos/fxml/DetalhesPedido.fxml"));
+            loader = new FXMLLoader(getClass().getResource("/com/example/euterpediscos/DetalhesPedido.fxml"));
             detalhesPedidoScene = new Scene(loader.load());
             detalhesPedidoController = loader.getController();
             detalhesPedidoScene.getStylesheets().add(getClass().getResource("/com/example/euterpediscos/css/styles.css").toExternalForm());
 
 
-            loader = new FXMLLoader(getClass().getResource("/com/example/euterpediscos/fxml/PedidosCliente.fxml"));
+            loader = new FXMLLoader(getClass().getResource("/com/example/euterpediscos/PedidosCliente.fxml"));
             pedidosClienteScene = new Scene(loader.load());
             pedidosClienteController = loader.getController();
             pedidosClienteScene.getStylesheets().add(getClass().getResource("/com/example/euterpediscos/css/styles.css").toExternalForm());
-
-
-            loader = new FXMLLoader(getClass().getResource("/com/example/euterpediscos/fxml/Relatorios.fxml"));
-            relatoriosScene = new Scene(loader.load());
-            //relatoriosController = loader.getController();
-            relatoriosScene.getStylesheets().add(getClass().getResource("/com/example/euterpediscos/css/styles.css").toExternalForm());
 
         } catch (IOException e) {
             System.err.println("Erro ao carregar telas: " + e.getMessage());

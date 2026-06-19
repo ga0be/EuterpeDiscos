@@ -8,7 +8,11 @@
 <VBox xmlns="http://javafx.com/javafx/11"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.example.euterpediscos.Controllers.GerenciarClientesController"
-      spacing="15" styleClass="gerenciar-container" padding="20">
+      spacing="15" styleClass="gerenciar-container">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20" />
+    </padding>
 
     <children>
         <HBox alignment="CENTER_LEFT" spacing="15">

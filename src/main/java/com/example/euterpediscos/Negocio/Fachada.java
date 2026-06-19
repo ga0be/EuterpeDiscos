@@ -25,6 +25,8 @@ public class Fachada {
         this.cadastroUsuario = new CadastroUsuario();
         this.cadastroPedido = new CadastroPedido(cadastroDisco);
         cadastroUsuario.criarAdminPadrao();
+        cadastroUsuario.criarClientesPadrao();
+        cadastroDisco.criarDiscosPadrao();
     }
 
     public static Fachada getInstance() {
@@ -40,7 +42,7 @@ public class Fachada {
         if (usuarioLogado != null) {
             System.out.println("Bem-vindo, " + usuarioLogado.getNome() + "!");
 
-            // Verifica se há um pedido pendente para este cliente
+
             carrinhoAtual = null;
             Pedido[] pedidos = cadastroPedido.listarPedidosPorCliente(usuarioLogado.getIdconta());
             for (Pedido p : pedidos) {
@@ -50,7 +52,7 @@ public class Fachada {
                 }
             }
 
-            // Se não houver pedido pendente, cria um novo carrinho
+
             if (carrinhoAtual == null) {
                 carrinhoAtual = cadastroPedido.criarPedido(usuarioLogado.getIdconta(), Pagamento.PENDENTE);
             }
@@ -78,16 +80,16 @@ public class Fachada {
             throw new AcessoNegadoException("Carrinho não inicializado. Faça login novamente.");
         }
 
-        // Verifica se o pedido ainda está pendente
+
         if (carrinhoAtual.getStatusPedido() != StatusPedido.PENDENTE) {
-            // Cria um novo carrinho
+
             carrinhoAtual = cadastroPedido.criarPedido(usuarioLogado.getIdconta(), Pagamento.PENDENTE);
         }
 
-        // Adiciona item ao carrinho
+
         cadastroPedido.adicionarItem(carrinhoAtual.getIdPedido(), idDisco, quantidade);
 
-        // Atualiza o carrinho
+
         carrinhoAtual = cadastroPedido.consultarPedido(carrinhoAtual.getIdPedido());
     }
 
@@ -111,14 +113,14 @@ public class Fachada {
             return;
         }
 
-        // Cancela o pedido pendente atual
+
         try {
             cadastroPedido.cancelarPedido(carrinhoAtual.getIdPedido());
         } catch (PedidoInvalidoException e) {
-            // Se não puder cancelar, cria um novo
+
         }
 
-        // Cria um novo carrinho vazio
+
         carrinhoAtual = cadastroPedido.criarPedido(usuarioLogado.getIdconta(), Pagamento.PENDENTE);
     }
 
@@ -132,17 +134,17 @@ public class Fachada {
             throw new PedidoInvalidoException("Carrinho vazio. Adicione itens antes de finalizar.");
         }
 
-        // Atualiza a forma de pagamento
+
         carrinhoAtual.setPagamento(pagamento);
         cadastroPedido.atualizarPedido(carrinhoAtual);
 
-        // Finaliza o pedido
+
         cadastroPedido.finalizarPedido(carrinhoAtual.getIdPedido());
 
-        // Recupera o pedido finalizado
+
         carrinhoAtual = cadastroPedido.consultarPedido(carrinhoAtual.getIdPedido());
 
-        // Cria um novo carrinho vazio para futuras compras
+
         carrinhoAtual = cadastroPedido.criarPedido(usuarioLogado.getIdconta(), Pagamento.PENDENTE);
     }
 
@@ -273,7 +275,7 @@ public class Fachada {
         verificarUsuarioLogado();
         Pedido pedido = cadastroPedido.consultarPedido(idPedido);
 
-        // Verifica se o usuário tem permissão para ver o pedido
+
         if (!isFuncionarioLogado() && pedido.getIdCliente() != usuarioLogado.getIdconta()) {
             throw new AcessoNegadoException("Você só pode consultar seus próprios pedidos");
         }

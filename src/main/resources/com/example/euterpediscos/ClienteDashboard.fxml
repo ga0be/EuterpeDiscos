@@ -5,15 +5,17 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Text?>
 
-<BorderPane xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.example.euterpediscos.Controllers.ClienteDashboardController" styleClass="dashboard">
+<BorderPane xmlns="http://javafx.com/javafx/11"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.euterpediscos.Controllers.ClienteDashboardController"
+            styleClass="dashboard">
 
     <top>
         <VBox styleClass="header">
             <children>
                 <HBox alignment="CENTER_LEFT" spacing="20" styleClass="header-content">
                     <children>
-                        <Text text="🎵 LOJA DE DISCOS" styleClass="header-title" />
+                        <Text text="🎵 EUTERPE DISCOS" styleClass="header-title" />
                         <Region HBox.hgrow="ALWAYS" />
                         <Button text="Sair" onAction="#handleLogout" styleClass="logout-button" />
                     </children>
@@ -24,6 +26,9 @@
 
     <left>
         <VBox styleClass="sidebar" spacing="10" prefWidth="200">
+            <padding>
+                <Insets top="20" right="10" bottom="20" left="10" />
+            </padding>
             <children>
                 <Text fx:id="nomeUsuario" styleClass="user-name" />
                 <Separator />
@@ -33,16 +38,15 @@
                 <Button text="📦 Meus Pedidos" onAction="#handleMeusPedidos" styleClass="menu-button" />
                 <Button text="👤 Perfil" onAction="#handlePerfil" styleClass="menu-button" />
                 <Separator />
-                <Button text="🚪 Sair" onAction="#handleLogout" styleClass="menu-button" />
             </children>
-            <padding>
-                <Insets top="20" right="10" bottom="20" left="10" />
-            </padding>
         </VBox>
     </left>
 
     <center>
-        <VBox spacing="20" styleClass="content" alignment="TOP_CENTER" padding="20">
+        <VBox spacing="20" styleClass="content" alignment="TOP_CENTER">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20" />
+            </padding>
             <children>
                 <Text text="Bem-vindo(a)!" styleClass="welcome-text" />
                 <Text fx:id="mensagemBoasVindas" styleClass="welcome-subtext" />

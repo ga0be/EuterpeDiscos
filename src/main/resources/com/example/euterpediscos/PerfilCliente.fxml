@@ -8,7 +8,11 @@
 <VBox xmlns="http://javafx.com/javafx/11"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.example.euterpediscos.Controllers.PerfilClienteController"
-      spacing="15" styleClass="perfil-container" padding="20">
+      spacing="15" styleClass="perfil-container">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20" />
+    </padding>
 
     <children>
         <HBox alignment="CENTER_LEFT" spacing="15">
@@ -39,8 +43,6 @@
                 <PasswordField fx:id="confirmarSenhaField" GridPane.columnIndex="3" GridPane.rowIndex="2" prefWidth="250" />
             </children>
         </GridPane>
-
-        <Text text="* Deixe os campos de senha em branco se não quiser alterá-la" styleClass="obrigatorio-text" />
 
         <HBox spacing="15" alignment="CENTER">
             <children>

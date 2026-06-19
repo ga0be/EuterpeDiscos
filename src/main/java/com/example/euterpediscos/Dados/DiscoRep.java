@@ -59,7 +59,7 @@ public class DiscoRep implements InterfaceDisco {
         throw new EntidadeNaoEncontradaException("Disco com nome '" + nome + "' não encontrado");
     }
 
-    @Override
+
     public Disco[] buscarTodos() {
         Disco[] resultado = new Disco[tamanho];
         for (int i = 0; i < tamanho; i++) {

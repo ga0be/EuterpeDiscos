@@ -8,7 +8,11 @@
 <VBox xmlns="http://javafx.com/javafx/11"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.example.euterpediscos.Controllers.CadastroClienteController"
-      spacing="15" styleClass="cadastro-container" padding="20" alignment="CENTER">
+      spacing="15" styleClass="cadastro-container" alignment="CENTER">
+
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30" />
+    </padding>
 
     <children>
         <Text text="Cadastro de Cliente" styleClass="page-title" />
@@ -16,21 +20,18 @@
 
         <GridPane hgap="15" vgap="15" alignment="CENTER">
             <children>
-                <!-- Linha 1 -->
                 <Label text="Nome:*" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="field-label" />
                 <TextField fx:id="nomeField" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="250" />
 
                 <Label text="CPF:*" GridPane.columnIndex="2" GridPane.rowIndex="0" styleClass="field-label" />
                 <TextField fx:id="cpfField" GridPane.columnIndex="3" GridPane.rowIndex="0" prefWidth="250" />
 
-                <!-- Linha 2 -->
                 <Label text="E-mail:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="field-label" />
                 <TextField fx:id="emailField" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="250" />
 
                 <Label text="Endereço:" GridPane.columnIndex="2" GridPane.rowIndex="1" styleClass="field-label" />
                 <TextField fx:id="enderecoField" GridPane.columnIndex="3" GridPane.rowIndex="1" prefWidth="250" />
 
-                <!-- Linha 3 -->
                 <Label text="Senha:*" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="field-label" />
                 <PasswordField fx:id="senhaField" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="250" />
 

@@ -7,8 +7,12 @@
 
 <VBox xmlns="http://javafx.com/javafx/11"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.example.euterpediscos.Controllers.CarrinhoController"
-      spacing="15" styleClass="carrinho-container" padding="20">
+      fx:controller= "com.example.euterpediscos.Controllers.CarrinhoController"
+      spacing="15" styleClass="carrinho-container">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20" />
+    </padding>
 
     <children>
         <HBox alignment="CENTER_LEFT" spacing="15">

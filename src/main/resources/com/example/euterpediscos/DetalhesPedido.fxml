@@ -8,10 +8,13 @@
 <VBox xmlns="http://javafx.com/javafx/11"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.example.euterpediscos.Controllers.DetalhesPedidoController"
-      spacing="15" styleClass="detalhes-container" padding="20">
+      spacing="15" styleClass="detalhes-container">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20" />
+    </padding>
 
     <children>
-        <!-- Cabeçalho -->
         <HBox alignment="CENTER_LEFT" spacing="15">
             <children>
                 <Button text="← Voltar" onAction="#handleVoltar" styleClass="back-button" />
@@ -21,7 +24,6 @@
 
         <Separator />
 
-        <!-- Informações do Pedido -->
         <GridPane hgap="20" vgap="10" alignment="CENTER_LEFT" styleClass="info-grid">
             <children>
                 <Text text="Número do Pedido:" styleClass="info-label" GridPane.columnIndex="0" GridPane.rowIndex="0" />
@@ -43,11 +45,9 @@
 
         <Separator />
 
-        <!-- Itens do Pedido -->
         <Text text="Itens do Pedido" styleClass="subtitle-text" />
         <ListView fx:id="itensPedidoList" prefHeight="200" styleClass="itens-list" />
 
-        <!-- Total -->
         <HBox alignment="CENTER_RIGHT" spacing="20" styleClass="total-box">
             <children>
                 <Text text="Total:" styleClass="total-label" />
@@ -55,7 +55,6 @@
             </children>
         </HBox>
 
-        <!-- Mensagem de Status -->
         <Label fx:id="mensagemStatus" styleClass="status-label" />
     </children>
 </VBox>

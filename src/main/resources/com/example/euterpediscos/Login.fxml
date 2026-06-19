@@ -5,12 +5,13 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Text?>
 
-<VBox xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
+<VBox xmlns="http://javafx.com/javafx/11"
+      xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.example.euterpediscos.Controllers.LoginController"
       spacing="20" alignment="CENTER" styleClass="login-container">
 
     <children>
-        <Text text="Euterpe Discos" styleClass="title-text" />
+        <Text text="EUTERPE DISCOS" styleClass="title-text" />
         <Text text="Faça login para continuar" styleClass="subtitle-text" />
 
         <VBox spacing="15" alignment="CENTER" styleClass="login-box">

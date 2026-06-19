@@ -5,9 +5,14 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Text?>
 
-<VBox xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
+<VBox xmlns="http://javafx.com/javafx/11"
+      xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.example.euterpediscos.Controllers.FinalizarCompraController"
-      spacing="20" alignment="CENTER" styleClass="finalizar-container" padding="20">
+      spacing="20" alignment="CENTER" styleClass="finalizar-container">
+
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30" />
+    </padding>
 
     <children>
         <Text text="✅ Compra Finalizada!" styleClass="success-title" />

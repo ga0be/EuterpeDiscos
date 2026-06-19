@@ -39,7 +39,7 @@ public class CadastroUsuario {
             Funcionario admin = new Funcionario(
                     "Administrador",
                     "admin123",
-                    "000.000.000-00",
+                    "000",
                     "admin@lojadiscos.com",
                     "Sede",
                     "adm",
@@ -49,6 +49,58 @@ public class CadastroUsuario {
             System.out.println("Administrador padrao criado com sucesso!");
         } catch (LoginExistenteException e) {
             System.out.println("Erro ao criar admin padrao: " + e.getMessage());
+        }
+    }
+
+    public void criarClientesPadrao() {
+        try {
+
+            Usuario[] existentes = usuarioRep.buscarTodos();
+            int countClientes = 0;
+            for (Usuario u : existentes) {
+                if (!u.isFunc()) {
+                    countClientes++;
+                }
+            }
+
+            if (countClientes > 0) {
+                return;
+            }
+
+
+            Cliente cliente1 = new Cliente(
+                    "Gabriel",
+                    "123456",
+                    "12345678910",
+                    "gabriel@email.com",
+                    "Rua das Casas"
+            );
+            usuarioRep.salvar(cliente1);
+
+            // 2. Clara
+            Cliente cliente2 = new Cliente(
+                    "Clara",
+                    "654321",
+                    "12345678911",
+                    "clara@email.com",
+                    "Rua das Arvores"
+            );
+            usuarioRep.salvar(cliente2);
+
+            // 3. Leticia
+            Cliente cliente3 = new Cliente(
+                    "Leticia",
+                    "senha123",
+                    "12345678912",
+                    "leticia@email.com",
+                    "Rua do MarP"
+            );
+            usuarioRep.salvar(cliente3);
+
+            System.out.println("Clientes padrão criados com sucesso!");
+
+        } catch (LoginExistenteException e) {
+            System.err.println("Erro ao criar clientes padrão: " + e.getMessage());
         }
     }
 

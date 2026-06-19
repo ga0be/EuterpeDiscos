@@ -8,7 +8,11 @@
 <VBox xmlns="http://javafx.com/javafx/11"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.example.euterpediscos.Controllers.PedidosClienteController"
-      spacing="15" styleClass="gerenciar-container" padding="20">
+      spacing="15" styleClass="gerenciar-container">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20" />
+    </padding>
 
     <children>
         <HBox alignment="CENTER_LEFT" spacing="15">
@@ -23,7 +27,6 @@
         <HBox spacing="15" alignment="CENTER">
             <children>
                 <Button text="Ver Detalhes" onAction="#handleVerDetalhes" styleClass="edit-button" />
-                <Button text="Cancelar Pedido" onAction="#handleCancelar" styleClass="delete-button" />
                 <Label fx:id="mensagemStatus" styleClass="status-label" />
             </children>
         </HBox>
