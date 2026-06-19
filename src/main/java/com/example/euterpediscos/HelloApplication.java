@@ -17,17 +17,17 @@ public class HelloApplication extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        // Inicializa a Fachada
+
         Fachada.getInstance();
 
-        // Configura o SceneManager
+
         SceneManager.setStage(primaryStage);
         SceneManager sceneManager = SceneManager.getInstance();
 
-        // Inicia com a tela de login
+
         sceneManager.trocarParaLogin();
 
-        // Exibe a janela
+
         primaryStage.show();
     }
 }
