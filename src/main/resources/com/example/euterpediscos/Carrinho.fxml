@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<VBox xmlns="http://javafx.com/javafx/11"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.euterpediscos.Controllers.CarrinhoController"
+      spacing="15" styleClass="carrinho-container" padding="20">
+
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="15">
+            <children>
+                <Button text="← Voltar" onAction="#handleVoltar" styleClass="back-button" />
+                <Text text="Carrinho de Compras" styleClass="page-title" />
+            </children>
+        </HBox>
+
+        <ListView fx:id="itensCarrinhoList" prefHeight="250" />
+
+        <HBox spacing="20" alignment="CENTER_RIGHT">
+            <children>
+                <Text text="Total:" styleClass="total-label" />
+                <Text fx:id="totalText" styleClass="total-value" />
+            </children>
+        </HBox>
+
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <children>
+                <Text text="Forma de Pagamento:" styleClass="field-label" />
+                <ComboBox fx:id="pagamentoCombo" prefWidth="250" />
+            </children>
+        </HBox>
+
+        <HBox spacing="15" alignment="CENTER">
+            <children>
+                <Button text="Remover Selecionado" onAction="#handleRemover" styleClass="remove-button" />
+                <Button text="Limpar Carrinho" onAction="#handleLimparCarrinho" styleClass="clear-button" />
+                <Button text="Finalizar Compra" onAction="#handleFinalizar" styleClass="checkout-button" />
+                <Label fx:id="mensagemStatus" styleClass="status-label" />
+            </children>
+        </HBox>
+    </children>
+</VBox>

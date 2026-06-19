@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<VBox xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.euterpediscos.Controllers.LoginController"
+      spacing="20" alignment="CENTER" styleClass="login-container">
+
+    <children>
+        <Text text="Euterpe Discos" styleClass="title-text" />
+        <Text text="Faça login para continuar" styleClass="subtitle-text" />
+
+        <VBox spacing="15" alignment="CENTER" styleClass="login-box">
+            <children>
+                <TextField fx:id="cpfField" promptText="CPF" maxWidth="300" styleClass="input-field" />
+                <PasswordField fx:id="senhaField" promptText="Senha" maxWidth="300" styleClass="input-field" />
+
+                <Label fx:id="mensagemErro" styleClass="error-label" visible="false" />
+
+                <Button text="Entrar" onAction="#handleLogin" styleClass="login-button" maxWidth="300" />
+
+                <HBox spacing="10" alignment="CENTER">
+                    <children>
+                        <Text text="Não tem uma conta?" styleClass="info-text" />
+                        <Button text="Cadastre-se" onAction="#handleCadastro" styleClass="link-button" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</VBox>

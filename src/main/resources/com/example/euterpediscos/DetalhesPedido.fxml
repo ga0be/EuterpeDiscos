@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<VBox xmlns="http://javafx.com/javafx/11"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.euterpediscos.Controllers.DetalhesPedidoController"
+      spacing="15" styleClass="detalhes-container" padding="20">
+
+    <children>
+        <!-- Cabeçalho -->
+        <HBox alignment="CENTER_LEFT" spacing="15">
+            <children>
+                <Button text="← Voltar" onAction="#handleVoltar" styleClass="back-button" />
+                <Text fx:id="tituloPedido" text="Detalhes do Pedido" styleClass="page-title" />
+            </children>
+        </HBox>
+
+        <Separator />
+
+        <!-- Informações do Pedido -->
+        <GridPane hgap="20" vgap="10" alignment="CENTER_LEFT" styleClass="info-grid">
+            <children>
+                <Text text="Número do Pedido:" styleClass="info-label" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <Text fx:id="numeroPedidoText" styleClass="info-value" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Text text="Data:" styleClass="info-label" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <Text fx:id="dataPedidoText" styleClass="info-value" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Text text="Cliente:" styleClass="info-label" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <Text fx:id="clientePedidoText" styleClass="info-value" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <Text text="Status:" styleClass="info-label" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <Text fx:id="statusPedidoText" styleClass="info-value" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                <Text text="Forma de Pagamento:" styleClass="info-label" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                <Text fx:id="pagamentoPedidoText" styleClass="info-value" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            </children>
+        </GridPane>
+
+        <Separator />
+
+        <!-- Itens do Pedido -->
+        <Text text="Itens do Pedido" styleClass="subtitle-text" />
+        <ListView fx:id="itensPedidoList" prefHeight="200" styleClass="itens-list" />
+
+        <!-- Total -->
+        <HBox alignment="CENTER_RIGHT" spacing="20" styleClass="total-box">
+            <children>
+                <Text text="Total:" styleClass="total-label" />
+                <Text fx:id="totalPedidoText" styleClass="total-value" />
+            </children>
+        </HBox>
+
+        <!-- Mensagem de Status -->
+        <Label fx:id="mensagemStatus" styleClass="status-label" />
+    </children>
+</VBox>

@@ -1,0 +1,75 @@
+package com.example.euterpediscos.Negocio;
+
+import com.example.euterpediscos.Dados.DiscoRep;
+import com.example.euterpediscos.Exceptions.EntidadeNaoEncontradaException;
+import com.example.euterpediscos.Exceptions.EstoqueInsuficienteException;
+import com.example.euterpediscos.Interfaces.InterfaceDisco;
+import com.example.euterpediscos.Negocio.Beans.Disco;
+import com.example.euterpediscos.Negocio.Beans.Enums.Formato;
+import com.example.euterpediscos.Negocio.Beans.Enums.Generos;
+
+public class CadastroDisco {
+
+    private InterfaceDisco discoRep;
+
+    public CadastroDisco() {
+        this.discoRep = DiscoRep.getInstance();
+    }
+
+    public void cadastrarDisco(String nome, String artista, Generos genero, String ano,
+                               Formato formato, int qtd, double precoVenda, double precoCusto) {
+        Disco disco = new Disco(nome, artista, genero, ano, formato, qtd, precoVenda, precoCusto);
+        discoRep.salvar(disco);
+    }
+
+    public Disco consultarPorId(int id) throws EntidadeNaoEncontradaException {
+        return discoRep.buscarPorId(id);
+    }
+
+    public Disco consultarPorNome(String nome) throws EntidadeNaoEncontradaException {
+        return discoRep.buscarPorNome(nome);
+    }
+
+    public Disco[] consultarPorArtista(String artista) {
+        return discoRep.buscarPorArtista(artista);
+    }
+
+    public Disco[] consultarPorGenero(Generos genero) {
+        return discoRep.buscarPorGenero(genero);
+    }
+
+    public Disco[] consultarPorFormato(Formato formato) {
+        return discoRep.buscarPorFormato(formato);
+    }
+
+    public Disco[] listarTodos() {
+        return discoRep.buscarTodos();
+    }
+
+    public void atualizarDisco(int id, String nome, String artista, Generos genero,
+                               String ano, Formato formato, int qtd,
+                               double precoVenda, double precoCusto) throws EntidadeNaoEncontradaException {
+        Disco disco = discoRep.buscarPorId(id);
+        disco.setNome(nome);
+        disco.setArtista(artista);
+        disco.setGenero(genero);
+        disco.setAno(ano);
+        disco.setFormato(formato);
+        disco.setQtd(qtd);
+        disco.setPrecoVenda(precoVenda);
+        disco.setPrecoCusto(precoCusto);
+        discoRep.atualizar(disco);
+    }
+
+    public void removerDisco(int id) throws EntidadeNaoEncontradaException {
+        discoRep.remover(id);
+    }
+
+    public void baixarEstoque(int id, int quantidade) throws EntidadeNaoEncontradaException, EstoqueInsuficienteException {
+        discoRep.baixarEstoque(id, quantidade);
+    }
+
+    public boolean verificarEstoque(int id, int quantidade) throws EntidadeNaoEncontradaException {
+        return discoRep.existeEstoque(id, quantidade);
+    }
+}

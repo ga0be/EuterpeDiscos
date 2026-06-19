@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<VBox xmlns="http://javafx.com/javafx/11"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller= "com.example.euterpediscos.Controllers.GerenciarPedidosController"
+      spacing="15" styleClass="gerenciar-container" padding="20">
+
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="15">
+            <children>
+                <Button text="← Voltar" onAction="#handleVoltar" styleClass="back-button" />
+                <Text text="Gerenciar Pedidos" styleClass="page-title" />
+            </children>
+        </HBox>
+
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <children>
+                <ComboBox fx:id="filtroStatus" promptText="Filtrar por status" prefWidth="150" />
+                <Button text="Filtrar" onAction="#handleFiltrar" styleClass="search-button" />
+                <Button text="Limpar Filtros" onAction="#handleLimparFiltros" styleClass="clear-button" />
+                <Button text="Atualizar Lista" onAction="#handleAtualizar" styleClass="refresh-button" />
+            </children>
+        </HBox>
+
+        <ListView fx:id="pedidosList" prefHeight="350" />
+
+        <HBox spacing="15" alignment="CENTER">
+            <children>
+                <Button text="Ver Detalhes" onAction="#handleVerDetalhes" styleClass="edit-button" />
+                <Button text="Cancelar Pedido" onAction="#handleCancelar" styleClass="delete-button" />
+                <Label fx:id="mensagemStatus" styleClass="status-label" />
+            </children>
+        </HBox>
+    </children>
+</VBox>

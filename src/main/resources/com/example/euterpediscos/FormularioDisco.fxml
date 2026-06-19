@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<VBox xmlns="http://javafx.com/javafx/11"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.euterpediscos.Controllers.FormularioDiscoController"
+      spacing="15" styleClass="formulario-container" padding="20">
+
+    <children>
+        <!-- Cabeçalho -->
+        <HBox alignment="CENTER_LEFT" spacing="15">
+            <children>
+                <Button text="← Voltar" onAction="#handleCancelar" styleClass="back-button" />
+                <Text fx:id="tituloFormulario" text="Novo Disco" styleClass="page-title" />
+            </children>
+        </HBox>
+
+        <Separator />
+
+        <!-- Campos do Formulário -->
+        <GridPane hgap="15" vgap="15" alignment="CENTER" styleClass="form-grid">
+            <children>
+                <!-- Linha 1: Nome e Artista -->
+                <Label text="Nome do Disco:*" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="field-label" />
+                <TextField fx:id="nomeField" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="250" promptText="Ex: Abbey Road" />
+
+                <Label text="Artista:*" GridPane.columnIndex="2" GridPane.rowIndex="0" styleClass="field-label" />
+                <TextField fx:id="artistaField" GridPane.columnIndex="3" GridPane.rowIndex="0" prefWidth="250" promptText="Ex: The Beatles" />
+
+                <!-- Linha 2: Gênero e Ano -->
+                <Label text="Gênero:*" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="field-label" />
+                <ComboBox fx:id="generoCombo" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="250" promptText="Selecione..." />
+
+                <Label text="Ano de Lançamento:*" GridPane.columnIndex="2" GridPane.rowIndex="1" styleClass="field-label" />
+                <TextField fx:id="anoField" GridPane.columnIndex="3" GridPane.rowIndex="1" prefWidth="250" promptText="Ex: 1969" />
+
+                <!-- Linha 3: Formato e Quantidade -->
+                <Label text="Formato:*" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="field-label" />
+                <ComboBox fx:id="formatoCombo" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="250" promptText="Selecione..." />
+
+                <Label text="Quantidade em Estoque:*" GridPane.columnIndex="2" GridPane.rowIndex="2" styleClass="field-label" />
+                <TextField fx:id="quantidadeField" GridPane.columnIndex="3" GridPane.rowIndex="2" prefWidth="250" promptText="Ex: 10" />
+
+                <!-- Linha 4: Preço Venda e Preço Custo -->
+                <Label text="Preço de Venda:*" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="field-label" />
+                <TextField fx:id="precoVendaField" GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="250" promptText="Ex: 99.90" />
+
+                <Label text="Preço de Custo:" GridPane.columnIndex="2" GridPane.rowIndex="3" styleClass="field-label" />
+                <TextField fx:id="precoCustoField" GridPane.columnIndex="3" GridPane.rowIndex="3" prefWidth="250" promptText="Ex: 50.00" />
+            </children>
+        </GridPane>
+
+        <Text text="* Campos obrigatórios" styleClass="obrigatorio-text" />
+
+        <!-- Botões -->
+        <HBox spacing="15" alignment="CENTER">
+            <children>
+                <Button text="Salvar" onAction="#handleSalvar" styleClass="save-button" />
+                <Button text="Cancelar" onAction="#handleCancelar" styleClass="cancel-button" />
+                <Label fx:id="mensagemStatus" styleClass="status-label" />
+            </children>
+        </HBox>
+    </children>
+</VBox>

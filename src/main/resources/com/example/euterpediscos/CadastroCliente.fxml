@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<VBox xmlns="http://javafx.com/javafx/11"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.euterpediscos.Controllers.CadastroClienteController"
+      spacing="15" styleClass="cadastro-container" padding="20" alignment="CENTER">
+
+    <children>
+        <Text text="Cadastro de Cliente" styleClass="page-title" />
+        <Text text="Preencha os dados abaixo para criar sua conta" styleClass="subtitle-text" />
+
+        <GridPane hgap="15" vgap="15" alignment="CENTER">
+            <children>
+                <!-- Linha 1 -->
+                <Label text="Nome:*" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="field-label" />
+                <TextField fx:id="nomeField" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="250" />
+
+                <Label text="CPF:*" GridPane.columnIndex="2" GridPane.rowIndex="0" styleClass="field-label" />
+                <TextField fx:id="cpfField" GridPane.columnIndex="3" GridPane.rowIndex="0" prefWidth="250" />
+
+                <!-- Linha 2 -->
+                <Label text="E-mail:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="field-label" />
+                <TextField fx:id="emailField" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="250" />
+
+                <Label text="Endereço:" GridPane.columnIndex="2" GridPane.rowIndex="1" styleClass="field-label" />
+                <TextField fx:id="enderecoField" GridPane.columnIndex="3" GridPane.rowIndex="1" prefWidth="250" />
+
+                <!-- Linha 3 -->
+                <Label text="Senha:*" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="field-label" />
+                <PasswordField fx:id="senhaField" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="250" />
+
+                <Label text="Confirmar Senha:*" GridPane.columnIndex="2" GridPane.rowIndex="2" styleClass="field-label" />
+                <PasswordField fx:id="confirmarSenhaField" GridPane.columnIndex="3" GridPane.rowIndex="2" prefWidth="250" />
+            </children>
+        </GridPane>
+
+        <Text text="* Campos obrigatórios" styleClass="obrigatorio-text" />
+
+        <HBox spacing="15" alignment="CENTER">
+            <children>
+                <Button text="Cadastrar" onAction="#handleCadastrar" styleClass="save-button" />
+                <Button text="Cancelar" onAction="#handleCancelar" styleClass="cancel-button" />
+                <Label fx:id="mensagemStatus" styleClass="status-label" />
+            </children>
+        </HBox>
+
+        <HBox spacing="5" alignment="CENTER">
+            <children>
+                <Text text="Já tem uma conta?" styleClass="info-text" />
+                <Button text="Faça login" onAction="#handleIrLogin" styleClass="link-button" />
+            </children>
+        </HBox>
+    </children>
+</VBox>

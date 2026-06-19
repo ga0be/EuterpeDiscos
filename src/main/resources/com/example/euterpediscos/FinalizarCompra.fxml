@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<VBox xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.euterpediscos.Controllers.FinalizarCompraController"
+      spacing="20" alignment="CENTER" styleClass="finalizar-container" padding="20">
+
+    <children>
+        <Text text="✅ Compra Finalizada!" styleClass="success-title" />
+        <Text text="Seu pedido foi realizado com sucesso!" styleClass="success-subtitle" />
+
+        <VBox styleClass="resumo-box" spacing="10" alignment="CENTER">
+            <children>
+                <Text text="Resumo do Pedido" styleClass="resumo-title" />
+                <Text fx:id="numeroPedidoText" styleClass="resumo-info" />
+                <Text fx:id="totalPedidoText" styleClass="resumo-total" />
+                <Text fx:id="dataPedidoText" styleClass="resumo-info" />
+                <Text fx:id="statusPedidoText" styleClass="resumo-info" />
+            </children>
+        </VBox>
+
+        <Button text="Voltar ao Dashboard" onAction="#handleVoltar" styleClass="action-button" />
+    </children>
+</VBox>

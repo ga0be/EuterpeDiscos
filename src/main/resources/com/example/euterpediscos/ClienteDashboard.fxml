@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.euterpediscos.Controllers.ClienteDashboardController" styleClass="dashboard">
+
+    <top>
+        <VBox styleClass="header">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="20" styleClass="header-content">
+                    <children>
+                        <Text text="🎵 LOJA DE DISCOS" styleClass="header-title" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button text="Sair" onAction="#handleLogout" styleClass="logout-button" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </top>
+
+    <left>
+        <VBox styleClass="sidebar" spacing="10" prefWidth="200">
+            <children>
+                <Text fx:id="nomeUsuario" styleClass="user-name" />
+                <Separator />
+                <Button text="🏠 Dashboard" onAction="#handleDashboard" styleClass="menu-button-selected" />
+                <Button text="🎵 Catálogo" onAction="#handleCatalogo" styleClass="menu-button" />
+                <Button text="🛒 Carrinho" onAction="#handleCarrinho" styleClass="menu-button" />
+                <Button text="📦 Meus Pedidos" onAction="#handleMeusPedidos" styleClass="menu-button" />
+                <Button text="👤 Perfil" onAction="#handlePerfil" styleClass="menu-button" />
+                <Separator />
+                <Button text="🚪 Sair" onAction="#handleLogout" styleClass="menu-button" />
+            </children>
+            <padding>
+                <Insets top="20" right="10" bottom="20" left="10" />
+            </padding>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="20" styleClass="content" alignment="TOP_CENTER" padding="20">
+            <children>
+                <Text text="Bem-vindo(a)!" styleClass="welcome-text" />
+                <Text fx:id="mensagemBoasVindas" styleClass="welcome-subtext" />
+
+                <HBox spacing="20" alignment="CENTER">
+                    <children>
+                        <VBox styleClass="card" alignment="CENTER" spacing="5">
+                            <children>
+                                <Text text="Últimos Pedidos" styleClass="card-title" />
+                                <ListView fx:id="ultimosPedidosList" prefHeight="200" prefWidth="400" />
+                            </children>
+                        </VBox>
+                        <VBox styleClass="card" alignment="CENTER" spacing="5">
+                            <children>
+                                <Text text="Recomendações" styleClass="card-title" />
+                                <ListView fx:id="recomendacoesList" prefHeight="200" prefWidth="300" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>

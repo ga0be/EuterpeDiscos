@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.euterpediscos.Controllers.FuncionarioDashboardController" styleClass="dashboard">
+
+    <top>
+        <VBox styleClass="header">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="20" styleClass="header-content">
+                    <children>
+                        <Text text="🎵 LOJA DE DISCOS - FUNCIONÁRIO" styleClass="header-title" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button text="Sair" onAction="#handleLogout" styleClass="logout-button" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </top>
+
+    <left>
+        <VBox styleClass="sidebar" spacing="10" prefWidth="200">
+            <children>
+                <Text fx:id="nomeUsuario" styleClass="user-name" />
+                <Separator />
+                <Button text="🏠 Dashboard" onAction="#handleDashboard" styleClass="menu-button-selected" />
+                <Button text="💿 Gerenciar Discos" onAction="#handleGerenciarDiscos" styleClass="menu-button" />
+                <Button text="👥 Gerenciar Clientes" onAction="#handleGerenciarClientes" styleClass="menu-button" />
+                <Button text="📋 Gerenciar Pedidos" onAction="#handleGerenciarPedidos" styleClass="menu-button" />
+                <Button text="📊 Relatórios" onAction="#handleRelatorios" styleClass="menu-button" />
+                <Separator />
+                <Button text="🚪 Sair" onAction="#handleLogout" styleClass="menu-button" />
+            </children>
+            <padding>
+                <Insets top="20" right="10" bottom="20" left="10" />
+            </padding>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="20" styleClass="content" alignment="TOP_CENTER" padding="20">
+            <children>
+                <Text text="Dashboard do Funcionário" styleClass="welcome-text" />
+                <Text fx:id="mensagemBoasVindas" styleClass="welcome-subtext" />
+
+                <GridPane hgap="20" vgap="20" alignment="CENTER">
+                    <children>
+                        <VBox styleClass="card-stats" alignment="CENTER" spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <children>
+                                <Text text="Total Pedidos" styleClass="stats-label" />
+                                <Text fx:id="totalPedidosText" styleClass="stats-value" />
+                            </children>
+                        </VBox>
+                        <VBox styleClass="card-stats" alignment="CENTER" spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <children>
+                                <Text text="Discos em Estoque" styleClass="stats-label" />
+                                <Text fx:id="totalDiscosText" styleClass="stats-value" />
+                            </children>
+                        </VBox>
+                        <VBox styleClass="card-stats" alignment="CENTER" spacing="5" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                            <children>
+                                <Text text="Clientes" styleClass="stats-label" />
+                                <Text fx:id="totalClientesText" styleClass="stats-value" />
+                            </children>
+                        </VBox>
+                    </children>
+                </GridPane>
+
+                <ListView fx:id="pedidosRecentesList" prefHeight="200" prefWidth="600" />
+            </children>
+        </VBox>
+    </center>
+</BorderPane>
